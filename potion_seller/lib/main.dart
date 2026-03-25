@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:potion_seller/pages/profile.dart';
+import 'pages/product_detail.dart';
 
 //to do list
 //styling
+//halaman profile
+//halaman detail
 
 void main() {
   runApp(const MainApp());
@@ -22,9 +26,28 @@ class MainApp extends StatelessWidget {
   }
 }
 
-// untuk layout hp
-class Phone extends StatelessWidget {
+class Phone extends StatefulWidget {
   const Phone({super.key});
+
+  @override
+  State<Phone> createState() => _PhoneHomeScreen();
+}
+
+// untuk layout hp
+class _PhoneHomeScreen extends State<Phone> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = const [
+    PotionCards(),
+    Profile()
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -38,23 +61,27 @@ class Phone extends StatelessWidget {
         backgroundColor: Color.fromARGB(255, 211, 210, 211),
       ),
 
-      body: PotionCards(),
+      body: _pages[_selectedIndex],
 
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(Icons.bungalow, color: Colors.black),
             label: "home",
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.grass, color: Colors.black),
-            label: "ingredients",
+            icon: Icon(Icons.person, color: Colors.black),
+            label: "profile",
           ),
         ],
       ),
     );
   }
+  
+
 }
 
 //untuk layout tablet
@@ -159,39 +186,48 @@ class PotionCards extends StatelessWidget {
     if (screenWidth < 600) {
       for (var cardData in data) {
         cards.add(
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(width: 2, color: Colors.black),
-              color: Color.fromARGB(255, 255, 255, 255),
-            ),
-            margin: EdgeInsetsGeometry.fromLTRB(60, 80, 60, 20),
-            child: Padding(
-              padding: EdgeInsetsGeometry.all(15),
-              child: Column(
-                children: [
-                  SizedBox(
-                    width: (screenWidth / 100) * 50,
-                    child: Image.asset((cardData.img.isNotEmpty ? cardData.img : "assets/images/no_img.png")),
-                  ),
-                  Divider(),
-                  Text(
-                    cardData.potion,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => ProductDetail(cardData)));
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(width: 2, color: Colors.black),
+                color: Color.fromARGB(255, 255, 255, 255),
+              ),
+              margin: EdgeInsetsGeometry.fromLTRB(60, 80, 60, 20),
+              child: Padding(
+                padding: EdgeInsetsGeometry.all(15),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      width: (screenWidth / 100) * 50,
+                      child: Image.asset(
+                        (cardData.img.isNotEmpty
+                            ? cardData.img
+                            : "assets/images/no_img.png"),
+                      ),
                     ),
-                  ),
-                  Text(
-                    cardData.brewer,
-                    style: TextStyle(
-                      decoration: TextDecoration.underline,
-                      color: Colors.black,
+                    Divider(),
+                    Text(
+                      cardData.potion,
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
                     ),
-                  ),
-                  Text(cardData.desc, style: TextStyle(color: Colors.black)),
-                  OutlinedButton(onPressed: () {}, child: Text("BUY!")),
-                ],
+                    Text(
+                      cardData.brewer,
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: Colors.black,
+                      ),
+                    ),
+                    Text(cardData.desc, style: TextStyle(color: Colors.black)),
+                    OutlinedButton(onPressed: () {}, child: Text("BUY!")),
+                  ],
+                ),
               ),
             ),
           ),
@@ -204,49 +240,58 @@ class PotionCards extends StatelessWidget {
     else {
       for (var cardData in data) {
         cards.add(
-          Container(
-            color: Colors.white,
-            margin: EdgeInsetsGeometry.all(25),
-            child: Padding(
-              padding: EdgeInsetsGeometry.all(15),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: (screenWidth / 100) * 10,
-                    child: Image.asset((cardData.img.isNotEmpty ? cardData.img : "assets/images/no_img.png")),
-                  ),
-                  VerticalDivider(),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-
-                      children: [
-                        Text(
-                          cardData.potion,
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          cardData.brewer,
-                          style: TextStyle(
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                        Text(cardData.desc),
-                        Spacer(),
-                        SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton(
-                            onPressed: () {},
-                            child: Text("BUY!"),
-                          ),
-                        ),
-                      ],
+          GestureDetector(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>ProductDetail(cardData)));
+            },
+            child: Container(
+              color: Colors.white,
+              margin: EdgeInsetsGeometry.all(25),
+              child: Padding(
+                padding: EdgeInsetsGeometry.all(15),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: (screenWidth / 100) * 10,
+                      child: Image.asset(
+                        (cardData.img.isNotEmpty
+                            ? cardData.img
+                            : "assets/images/no_img.png"),
+                      ),
                     ),
-                  ),
-                ],
+                    VerticalDivider(),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                        children: [
+                          Text(
+                            cardData.potion,
+                            style: TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            cardData.brewer,
+                            style: TextStyle(
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                          Text(cardData.desc),
+                          Spacer(),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton(
+                              onPressed: () {},
+                              child: Text("BUY!"),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
