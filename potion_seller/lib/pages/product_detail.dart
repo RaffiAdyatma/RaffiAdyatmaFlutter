@@ -49,13 +49,17 @@ class ProductDetail extends StatelessWidget {
             ),
 
             const SizedBox(height: 30),
-
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () {},
-                child: const Text("BUY!"),
-              ),
+            Spacer(),
+            Row(
+              children: [
+                LikeButton(),
+                Expanded(
+                  child: OutlinedButton(
+                      onPressed: () {},
+                      child: const Text("BUY!"),
+                    ),
+                ),
+              ],
             ),
           ],
         ),
@@ -74,6 +78,32 @@ class ProductDetail extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+class LikeButton extends StatefulWidget {
+  const LikeButton({super.key});
+  
+  @override
+  State<LikeButton> createState() => _LikeButton();
+  
+}
+
+class _LikeButton extends State<LikeButton> {
+  bool isliked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: IconButton(
+        onPressed: (){
+          setState(() {
+            isliked = !isliked;
+          });
+        }, 
+        icon: isliked ? Icon(Icons.thumb_up_rounded) : Icon(Icons.thumb_up_outlined)),
     );
   }
 }

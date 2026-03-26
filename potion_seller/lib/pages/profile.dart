@@ -32,7 +32,7 @@ class Profile extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                "Role: Potion Buyer",
+                "Role: grand Wizard",
                 style: TextStyle(fontSize: 18),
               ),
             ],
